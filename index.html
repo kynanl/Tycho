@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tycho Brahe – Middle School Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-light: #050816;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(15,23,42,0.85);
+      border-bottom: 1px solid rgba(15,23,42,0.9);
+    }
+
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(56,189,248,0.9);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    section {
+      padding: 3.5rem 0 2rem;
+      scroll-margin-top: 80px;
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow-pill {
+      border-radius: 999px;
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(56,189,248,0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      margin-top: 1rem;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      color: var(--muted);
+      max-width: 32rem;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary, .btn-ghost {
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      border-color: rgba(56,189,248,0.9);
+      color: #0b1120;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.75);
+      border-color: rgba(55,65,81,0.9);
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      border-radius: 1.5rem;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.95);
+      padding: 1.75rem 1.5rem;
+    }
+
+    .hero-portrait {
+      width: 100%;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .student-info {
+      margin-top: 1.25rem;
+      border-radius: 0.9rem;
+      border: 1px dashed rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.8);
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin-top: 1.75rem;
+    }
+
+    .about-text p + p {
+      margin-top: 0.9rem;
+    }
+
+    .about-facts {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.95);
+      padding: 1.25rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+      padding: 1.1rem;
+    }
+
+    .timeline {
+      margin-top: 1.75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,0.95);
+      padding: 1.25rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(15,23,42,0.9);
+      background: rgba(2,6,23,0.98);
+      padding: 1.1rem 1.5rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="nav-logo-dot"></span>
+      <span>Tycho Brahe Project</span>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <div class="hero-eyebrow-pill">Danish astronomer · 1546–1601</div>
+
+    <h1>
+      Tycho Brahe:<br />
+      <span>The man who measured the sky</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      This website is my project about Tycho Brahe.
+      He collected very careful data about stars and planets,
+      even before telescopes were invented.
+    </p>
+
+    <div class="student-info">
+      <strong>Student:</strong> Dorsey<br />
+      <strong>Class:</strong> Ms. Bugert<br />
+      <strong>Date:</strong> 11/28/2025
+    </div>
+  </div>
+
+  <aside class="hero-card">
+    <div class="hero-portrait">
+      <img src="tycho.jpg" alt="Portrait of Tycho Brahe" />
+    </div>
+    <p class="hero-card-caption">
+      Tycho Brahe was a rich, crazy scientist.
+      He had a cool private observatory on a island of Hven, he wore a fake nose and he even owend a pet elk, or moose!
+    </p>
+  </aside>
+
+</section>
+
+<section id="about">
+  <h2 class="section-title">Who was Tycho Brahe?</h2>
+  <p class="section-subtitle">
+    Tycho Brahe was one of the most important astronomers in history.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Tycho was born in Denmark in 1546.  When he was two years old, he was kindnapped by his
+        uncle Jorgen, who was childless and wanted a son. 
+      </p>
+      <p>
+        Several events made him intested in astronomy.  First, a solar eclipse in 1560.
+        Then, in 1563, when he was only 16, he noticed that Saturn and Jupiter were lined up 2 days later than 
+        copernicus had predicted.  This mistake shaped Tycho's thinking.  In 1572 he saw a “new star,” which was actually a supernova.
+        He proved it was far away in space, showing that the sky could change.
+      </p>
+      <p>
+      
+      </p>
+    </div>
+
+    <div class="about-facts">
+      <p><strong>Full name:</strong> Tyge “Tycho” Brahe</p>
+      <p><strong>Main observatory:</strong> Uraniborg on Hven</p>
+      <p><strong>Famous helper:</strong> Johannes Kepler</p>
+      <p><strong>Fun fact:</strong> Wore a metal nose after his real nose was cut off in a sword fight</p>
+    </div>
+  </div>
+</section>
+
+<section id="discoveries">
+  <h2 class="section-title">What did he discover?</h2>
+  <p class="section-subtitle">
+    Tycho’s biggest contribution was collecting accurate data.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>New star of 1572</h3>
+      <p>
+        Tycho saw a bright “new star” that proved the heavens could change.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Comet of 1577</h3>
+      <p>
+        He showed that comets move through space, not inside Earth’s air.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Planet data</h3>
+      <p>
+        His precise records helped later scientists understand how planets move.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="importance">
+  <h2 class="section-title">Why is he important?</h2>
+  <p class="section-subtitle">His work changed astronomy forever.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Hybrid model</h3>
+      <p>
+        Tycho believed both the earth and the sun were at the center of the universe.  This was kinda of a mix between the heliocentric and geocentric theoeries.  He probably didn't trust Copernicus and the sun-centered model becasue Tycho knew Copernicus made a mistake in his math.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Helped Kepler</h3>
+      <p>
+        Kepler used Tycho’s data create a correct model of the universe with oval shaped orbits instead of circles.  This was a very big breakthrough.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Early science center</h3>
+      <p>
+        Uraniborg was one of the first large, organized research centers.
+      </p>
+    </div>
+  </div>
+</section>
+<section id="tychonic-model">
+  <h2 class="section-title">Tycho Brahe’s Hybrid Model of the Universe</h2>
+  <p class="section-subtitle">
+    Tycho Brahe created a model of the universe that was a mix between the old
+    Earth-centered system and the newer Sun-centered system.  It helped people start to believe the earth was not at the center of the universe
+  </p>
+
+  <div class="about-grid" style="margin-top:1.5rem;">
+    
+    <div class="about-text">
+      <p>
+        
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-portrait">
+        <img src="tychonic.jpg" alt="Tycho Brahe's Hybrid Model of the Universe" />
+      </div>
+      <p class="hero-card-caption">
+        A diagram showing the Tychonic system. Earth is in the center, while the
+        Sun orbits Earth, and the other planets orbit the Sun.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <section id="elk">
+  <h2 class="section-title">Tycho’s Pet Elk</h2>
+  <p class="section-subtitle">
+    One of the funniest and most surprising stories about Tycho Brahe is that he owned a tame elk.
+  </p>
+
+  <div class="about-grid" style="margin-top:1.5rem;">
+    
+    <div class="about-text">
+      <p>
+        According to historical stories, Tycho Brahe kept a tame elk (or moose) at his home.
+        The elk was friendly, lived indoors much of the time, and even followed people around.
+      </p>
+      <p>
+        Tycho’s elk was famous for liking beer. Visitors to Tycho’s estate were often surprised
+        when the elk wandered through the halls during dinner or parties.
+      </p>
+      <p>
+        One story says the elk once drank too much beer, tried to walk down a flight of stairs,
+        slipped, and sadly did not survive the fall. Historians aren’t sure if that part is
+        completely true, but the elk was definitely real — and it shows how unusual and
+        interesting Tycho’s life was!
+      </p>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-portrait">
+        <img src="elk.jpg" alt="Tycho Brahe's pet elk" />
+      </div>
+      <p class="hero-card-caption">
+        Artists often draw an elk like this to represent Tycho’s unusual pet.
+        No real pictures of Tycho’s elk exist — cameras weren’t invented yet!
+      </p>
+    </div>
+
+  </div>
+</section>
+  <h2 class="section-title">Timeline</h2>
+  <p class="section-subtitle">Important events in Tycho's life</p>
+
+  <div class="timeline">
+    <p><strong>1546:</strong> Born in Knudstrup</p>
+    <p><strong>1572:</strong> Observes the new star (supernova)</p>
+    <p><strong>1576:</strong> Begins building Uraniborg</p>
+    <p><strong>1577:</strong> Studies the great comet</p>
+    <p><strong>1599:</strong> Moves to Prague</p>
+    <p><strong>1601:</strong> Dies in Prague</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    Tycho Brahe – Middle School Project
+  </div>
+</footer>
+
+</body>
+</html>
